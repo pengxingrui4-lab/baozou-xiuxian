@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>《暴走修仙坛》官方网站 — 水墨国风自由修仙 · TapTap官方正版下载</title>
+  <meta name="description" content="《暴走修仙坛》V15「自由江湖·轮回万象」水墨宣纸国风修仙手游官网：77门八派绝学、琅嬛七十层策略福地、仙盟四人天文团本、逆天改命与多世轮回。立即前往TapTap下载官方正版客户端。" />
+  <style>
+    @font-face {
+      font-family: 'Ma Shan Zheng';
+      src: url('./fonts/MaShanZheng-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --paper-0: #f5ebd4;
+      --paper-1: #efe0bf;
+      --paper-2: #e3cda1;
+      --wood-dark: #2c1b10;
+      --wood-mid: #4e311b;
+      --wood-gold: #c89a49;
+      --cinnabar: #9e2a1f;
+      --taptap-cyan: #12c6cf;
+      --taptap-deep: #008e9b;
+      --ink-main: #24170d;
+      --ink-sub: #5b432c;
+      --font-brush: 'Ma Shan Zheng', 'STKaiti', 'KaiTi', cursive, serif;
+      --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--paper-1);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 250, 236, 0.78) 0%, rgba(255, 250, 236, 0) 46%),
+        radial-gradient(circle at 84% 24%, rgba(196, 148, 70, 0.18) 0%, rgba(196, 148, 70, 0) 52%),
+        linear-gradient(180deg, #f6edd8 0%, #ead8b3 52%, #dfc697 100%);
+      color: var(--ink-main);
+      font-family: var(--font-serif);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 顶部紫檀描金导航栏（兼容 iOS 灵动岛与四边安全区） */
+    .of-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 6px));
+      padding-right: max(24px, calc(env(safe-area-inset-right, 0px) + 14px));
+      padding-bottom: 10px;
+      padding-left: max(24px, calc(env(safe-area-inset-left, 0px) + 14px));
+      background: linear-gradient(180deg, #342012 0%, #24150b 100%);
+      border-bottom: 2px solid var(--wood-gold);
+      box-shadow: 0 4px 16px rgba(24, 13, 6, 0.36);
+    }
+
+    .of-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .of-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #b33225 0%, #8a2016 100%);
+      border: 1px solid #f0c97d;
+      color: #fff8eb;
+      font-family: var(--font-brush);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    .of-brand-title {
+      font-family: var(--font-brush);
+      font-size: 26px;
+      color: #fae9c3;
+      letter-spacing: 0.06em;
+    }
+
+    .of-brand-ver {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #dfc089;
+      padding: 2px 8px;
+      border: 1px solid rgba(200, 154, 73, 0.52);
+      border-radius: 999px;
+      background: rgba(255, 243, 214, 0.08);
+    }
+
+    .of-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 醒目 TapTap 品牌青蓝专属挂件按钮（触控热区 >= 44px） */
+    .taptap-rep-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #17d4dd 0%, #09b3bf 52%, #008c99 100%);
+      border: 2px solid #b9f7fa;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 3px 0 #005d66,
+        0 6px 16px rgba(0, 156, 170, 0.38);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .taptap-rep-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 4px 0 #005d66,
+        0 10px 22px rgba(0, 172, 186, 0.48);
+    }
+
+    .taptap-rep-cta--hero {
+      min-height: 50px;
+      padding: 13px 28px;
+      font-size: 19px;
+      border-radius: 10px;
+    }
+
+    .taptap-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(0, 56, 64, 0.36);
+      border: 1px solid rgba(224, 253, 255, 0.55);
+      font-size: 12px;
+      font-weight: 800;
+      color: #e9feff;
+    }
+
+    .of-web-play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #faf0d8 0%, #e7d1a3 100%);
+      border: 1.5px solid #7d572a;
+      color: #2b1a0e;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255, 252, 244, 0.9), 0 2px 0 #4a2f16;
+      white-space: nowrap;
+    }
+
+    .of-web-play-btn--hero {
+      min-height: 50px;
+      padding: 13px 24px;
+      font-size: 17px;
+      border-radius: 10px;
+    }
+
+    .of-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding-top: 28px;
+      padding-right: max(20px, calc(env(safe-area-inset-right, 0px) + 14px));
+      padding-bottom: max(56px, calc(env(safe-area-inset-bottom, 0px) + 28px));
+      padding-left: max(20px, calc(env(safe-area-inset-left, 0px) + 14px));
+    }
+
+    /* 首屏水墨长卷 Hero */
+    .of-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      padding: 32px;
+      border-radius: 12px;
+      border: 2px solid #6b4622;
+      background-color: #efe1c1;
+      background-image:
+        linear-gradient(105deg, rgba(247, 237, 214, 0.95) 0%, rgba(240, 224, 190, 0.9) 56%, rgba(230, 208, 166, 0.78) 100%),
+        url('./assets/bg/bg_pingan.jpg');
+      background-size: cover;
+      background-position: center;
+      box-shadow:
+        inset 0 0 0 2px rgba(200, 154, 73, 0.42),
+        0 10px 28px rgba(42, 24, 10, 0.18);
+      overflow: hidden;
+    }
+
+    .of-hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: #faefe0;
+      border: 1.5px solid #a8382b;
+      color: #8c2218;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .of-hero-title {
+      font-family: var(--font-brush);
+      font-size: 52px;
+      line-height: 1.14;
+      color: #26160b;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      text-shadow: 0 1px 0 rgba(255, 250, 236, 0.9);
+    }
+
+    .of-hero-sub {
+      font-size: 16px;
+      font-weight: 700;
+      color: #4b3520;
+      margin-bottom: 22px;
+      max-width: 580px;
+    }
+
+    .of-hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .of-rep-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1b363b 0%, #102529 100%);
+      border: 1.5px solid #2ec8d2;
+      color: #e9fbfc;
+      box-shadow: 0 4px 12px rgba(10, 38, 44, 0.22);
+    }
+
+    .of-rep-card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #8cf5fb;
+    }
+
+    .of-rep-card-desc {
+      font-size: 12.5px;
+      color: #cbecef;
+    }
+
+    .of-hero-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-content: center;
+    }
+
+    .of-scroll-frame {
+      position: relative;
+      border-radius: 8px;
+      border: 2px solid #6b4622;
+      background: #2b1b10;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(36, 20, 8, 0.24);
+    }
+
+    .of-scroll-frame img {
+      display: block;
+      width: 100%;
+      height: 168px;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .of-scroll-caption {
+      padding: 6px 10px;
+      background: linear-gradient(180deg, #3a2414 0%, #28180c 100%);
+      border-top: 1px solid var(--wood-gold);
+      color: #f6e4be;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* 章节标题 */
+    .of-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 34px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid rgba(107, 70, 34, 0.35);
+    }
+
+    .of-section-title {
+      font-family: var(--font-brush);
+      font-size: 30px;
+      color: #2b1a0e;
+      letter-spacing: 0.05em;
+    }
+
+    .of-section-note {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    /* 新版本四大特色博古格 */
+    .of-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .of-feature-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      border-radius: 9px;
+      border: 1.5px solid #754e27;
+      background: linear-gradient(170deg, #fbf3df 0%, #eddab4 64%, #e1c798 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 252, 242, 0.92),
+        inset 0 0 0 1.5px rgba(198, 150, 74, 0.38),
+        0 3px 0 #4a2e15;
+    }
+
+    .of-feature-tag {
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #9e2a1f;
+      color: #fff8ec;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .of-feature-name {
+      font-family: var(--font-brush);
+      font-size: 22px;
+      color: #27170c;
+    }
+
+    .of-feature-desc {
+      font-size: 13.5px;
+      color: #4f3923;
+      line-height: 1.55;
+    }
+
+    /* 游戏水墨画卷鉴赏 */
+    .of-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .of-gallery-card {
+      border-radius: 9px;
+      border: 2px solid #6b4622;
+      background: #f8eed6;
+      overflow: hidden;
+      box-shadow: 0 5px 14px rgba(42, 24, 10, 0.16);
+    }
+
+    .of-gallery-card img {
+      display: block;
+      width: 100%;
+      height: 176px;
+      object-fit: cover;
+    }
+
+    .of-gallery-body {
+      padding: 12px 14px;
+    }
+
+    .of-gallery-title {
+      font-family: var(--font-brush);
+      font-size: 20px;
+      color: #2a190d;
+      margin-bottom: 4px;
+    }
+
+    .of-gallery-text {
+      font-size: 13px;
+      color: #553e27;
+    }
+
+    /* 底部 TapTap 品牌直达长卷横幅 */
+    .of-bottom-banner {
+      margin-top: 36px;
+      padding: 24px 28px;
+      border-radius: 12px;
+      border: 2px solid #16c6d0;
+      background: linear-gradient(120deg, #1d353a 0%, #14272c 55%, #271a10 100%);
+      color: #f4fbfb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 26px rgba(14, 32, 36, 0.28);
+    }
+
+    .of-bottom-title {
+      font-family: var(--font-brush);
+      font-size: 30px;
+      color: #9df7fc;
+      margin-bottom: 4px;
+    }
+
+    .of-bottom-sub {
+      font-size: 14px;
+      color: #d6eff1;
+    }
+
+    .of-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(107, 70, 34, 0.3);
+      text-align: center;
+      font-size: 12.5px;
+      color: #654c33;
+    }
+
+    @media (max-width: 920px) {
+      .of-hero {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+      .of-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .of-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .of-hero-title {
+        font-size: 38px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .of-nav {
+        padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 6px));
+        padding-right: max(14px, calc(env(safe-area-inset-right, 0px) + 12px));
+        padding-bottom: 10px;
+        padding-left: max(14px, calc(env(safe-area-inset-left, 0px) + 12px));
+      }
+      .of-brand-ver {
+        display: none;
+      }
+      .of-feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .of-nav {
+        padding-top: max(6px, env(safe-area-inset-top, 0px));
+        padding-bottom: 6px;
+      }
+      .of-brand-ver {
+        display: none;
+      }
+      .of-brand-title {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="of-nav">
+    <div class="of-brand">
+      <span class="of-seal">官方正版</span>
+      <span class="of-brand-title">暴走修仙坛</span>
+      <span class="of-brand-ver">V15 自由江湖·轮回万象</span>
+    </div>
+    <div class="of-nav-actions">
+      <a class="of-web-play-btn" href="./index.html">网页即刻试玩</a>
+      <a
+        class="taptap-rep-cta"
+        href="https://tap.cn/vbPMfhfY"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="nav-taptap-rep-download"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="18" rx="5" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="2" />
+          <path d="M7 9h10M12 9v7" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+        <span>【TapTap下载】</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="of-container">
+    <section class="of-hero" aria-label="暴走修仙坛官网主视觉">
+      <div>
+        <div class="of-hero-kicker">
+          <span>水墨宣纸国风 · 高自由度放置武侠修真</span>
+        </div>
+        <h1 class="of-hero-title">一卷水墨入江湖<br />逆天改命踏轮回</h1>
+        <p class="of-hero-sub">
+          从平安镇布衣少年至鸿蒙渡劫道尊：参悟八大门派七十七门传世武典，勇闯琅嬛七十层肉鸽秘境，结交生死侠侣，共讨万亿兆天文仙盟团本。
+        </p>
+
+        <div class="of-hero-cta-row">
+          <a
+            class="taptap-rep-cta taptap-rep-cta--hero"
+            href="https://tap.cn/vbPMfhfY"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="hero-taptap-rep-download"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="2" />
+              <path d="M8 9.2h8M12 9.2v6.6" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <span>【TapTap下载】</span>
+            <span class="taptap-badge-pill">官方正版</span>
+          </a>
+
+          <a class="of-web-play-btn of-web-play-btn--hero" href="./index.html">
+            进入宣纸H5试玩殿
+          </a>
+        </div>
+
+        <div class="of-rep-card">
+          <div>
+            <div class="of-rep-card-title">TapTap 官方正版专属通道已开启</div>
+            <div class="of-rep-card-desc">支持 TapTap 账号一键登录、云端存档互通、专属庆典福利与纯净零氪金体验</div>
+          </div>
+          <a
+            class="taptap-rep-cta"
+            href="https://tap.cn/vbPMfhfY"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="card-taptap-rep-download"
+          >
+            <span>【TapTap下载】</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="of-hero-showcase">
+        <div class="of-scroll-frame">
+          <img src="./assets/portraits/portrait_skin_celestial_moon.jpg" alt="九天广寒神女水墨霓裳" />
+          <div class="of-scroll-caption">十二霓裳华裳 · 专属替招神效</div>
+        </div>
+        <div class="of-scroll-frame">
+          <img src="./assets/portraits/portrait_skin_zixiao_immortal.jpg" alt="紫霄剑仙御剑破境" />
+          <div class="of-scroll-caption">八派宗师授业 · 自创传世绝学</div>
+        </div>
+        <div class="of-scroll-frame">
+          <img src="./assets/bg/bg_sword_tomb.jpg" alt="万剑荒陵古战场画卷" />
+          <div class="of-scroll-caption">万剑荒陵秘境 · 实战破招连击</div>
+        </div>
+        <div class="of-scroll-frame">
+          <img src="./assets/bg/bg_cosmic_ruins.jpg" alt="仙陨古战场四人共讨" />
+          <div class="of-scroll-caption">仙盟四人共讨 · 决战鸿蒙天道</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="of-section-head">
+      <h2 class="of-section-title">V15「自由江湖」四大版本特色</h2>
+      <span class="of-section-note">宋明紫檀博古器物美学 · 全横屏沉浸卷轴</span>
+    </div>
+
+    <section class="of-feature-grid" aria-label="新版本核心特色">
+      <article class="of-feature-card">
+        <span class="of-feature-tag">特色壹 · 武学构筑</span>
+        <h3 class="of-feature-name">七十七门古籍绝学</h3>
+        <p class="of-feature-desc">少林、武当、峨眉、丐帮、唐门等八派共鸣羁绊，四针线装孤本自由混搭暴击、闪连、反震、回春流派，更可开宗立派自创传世神功。</p>
+      </article>
+      <article class="of-feature-card">
+        <span class="of-feature-tag">特色贰 · 自由沙盒</span>
+        <h3 class="of-feature-name">逆天改命与押镖奇闻</h3>
+        <p class="of-feature-desc">正道侠义、魔道霸行、逍遥散仙三大立场随心易帜；三站九州押镖奇遇抉择，与燕南飞等传奇侠客把酒言欢、八拜结义并肩援护。</p>
+      </article>
+      <article class="of-feature-card">
+        <span class="of-feature-tag">特色叁 · 策略肉鸽</span>
+        <h3 class="of-feature-name">琅嬛七十层秘境福地</h3>
+        <p class="of-feature-desc">深入琅嬛福地择路破阵，收集镇山遗宝与天命玉符，激活跨世传家宝匣共鸣，在层层强敌与奇遇祭坛间走出独门破境之路。</p>
+      </article>
+      <article class="of-feature-card">
+        <span class="of-feature-tag">特色肆 · 多世轮回</span>
+        <h3 class="of-feature-name">天劫热力与仙盟团本</h3>
+        <p class="of-feature-desc">自定义天劫热力契约开启多世轮回转世，铭刻本命神通；携手三位仙盟道友四人合力讨伐青龙古尊至鸿蒙劫尊六大天文首领。</p>
+      </article>
+    </section>
+
+    <div class="of-section-head">
+      <h2 class="of-section-title">九州水墨山河画卷</h2>
+      <span class="of-section-note">实机宣纸水墨舞台与器物博古鉴赏</span>
+    </div>
+
+    <section class="of-gallery-grid" aria-label="游戏画卷展示">
+      <div class="of-gallery-card">
+        <img src="./assets/bg/bg_pingan.jpg" alt="平安镇清风道坪画卷" />
+        <div class="of-gallery-body">
+          <div class="of-gallery-title">平安镇 · 清风道坪</div>
+          <p class="of-gallery-text">晨钟暮鼓十二时辰流转，吐纳周天灵气，偶遇大黄灵犬叼来江湖奇遇吉签。</p>
+        </div>
+      </div>
+      <div class="of-gallery-card">
+        <img src="./assets/bg/bg_sword_tomb.jpg" alt="剑冢荒陵问剑画卷" />
+        <div class="of-gallery-body">
+          <div class="of-gallery-title">万剑荒陵 · 紫霄问剑</div>
+          <p class="of-gallery-text">单骑踢馆九州名门大派，剑气纵横破甲穿云，登顶华山论剑天下魁首。</p>
+        </div>
+      </div>
+      <div class="of-gallery-card">
+        <img src="./assets/bg/bg_cosmic_ruins.jpg" alt="仙陨古战场星河画卷" />
+        <div class="of-gallery-body">
+          <div class="of-gallery-title">仙陨古战场 · 鸿蒙破劫</div>
+          <p class="of-gallery-text">突破化神、合体、大乘、渡劫境界桎梏，执掌本命神兵迎战太古星鲲与混沌魔主。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="of-bottom-banner" aria-label="TapTap官方下载直通车">
+      <div>
+        <h2 class="of-bottom-title">立即前往 TapTap 下载《暴走修仙坛》官方正版</h2>
+        <p class="of-bottom-sub">TapTap 专属预约与下载通道 · 畅享完整国风修真沙盒与新版本庆典厚礼</p>
+      </div>
+      <a
+        class="taptap-rep-cta taptap-rep-cta--hero"
+        href="https://tap.cn/vbPMfhfY"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="footer-taptap-rep-download"
+      >
+        <span>【TapTap下载】</span>
+        <span class="taptap-badge-pill">tap.cn/vbPMfhfY</span>
+      </a>
+    </section>
+
+    <footer class="of-footer">
+      <p>《暴走修仙坛》官方品宣站 · 抵制不良游戏，拒绝盗版游戏；注意自我保护，谨防受骗上当；适度游戏益脑，沉迷游戏伤身。</p>
+    </footer>
+  </main>
+</body>
+</html>
